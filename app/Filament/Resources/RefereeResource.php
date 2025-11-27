@@ -5,18 +5,16 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\RefereeResource\Pages;
 use App\Models\Referee;
 use Filament\Forms;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Filament\Infolists;
-use Filament\Infolists\Infolist;
 
 class RefereeResource extends Resource
 {
     protected static ?string $model = Referee::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-scale';
+    protected static \BackedEnum|string|null $navigationIcon = 'heroicon-o-scale';
 
     protected static ?string $navigationLabel = 'Arbitri';
 
@@ -26,10 +24,10 @@ class RefereeResource extends Resource
 
     protected static ?int $navigationSort = 4;
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Forms\Components\TextInput::make('name')
                     ->label('Nome Arbitro')
                     ->required()
@@ -48,7 +46,7 @@ class RefereeResource extends Resource
                     ->sortable(),
                 Tables\Columns\TextColumn::make('average_rating')
                     ->label('Voto Medio')
-                    ->getStateUsing(fn (Referee $record) => $record->average_rating ? number_format($record->average_rating, 1) : '-')
+                    ->state(fn (Referee $record) => $record->average_rating ? number_format($record->average_rating, 1) : '-')
                     ->badge()
                     ->color(fn (Referee $record) => match(true) {
                         $record->average_rating === null => 'gray',
@@ -58,7 +56,7 @@ class RefereeResource extends Resource
                     }),
                 Tables\Columns\TextColumn::make('ratings_count')
                     ->label('Valutazioni')
-                    ->getStateUsing(fn (Referee $record) => $record->ratings_count),
+                    ->state(fn (Referee $record) => $record->ratings_count),
                 Tables\Columns\TextColumn::make('games_count')
                     ->label('Partite')
                     ->counts('games')
