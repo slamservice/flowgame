@@ -4,8 +4,8 @@ namespace App\Filament\Resources\TeamResource\RelationManagers;
 
 use App\Models\Player;
 use Filament\Forms;
-use Filament\Forms\Form;
 use Filament\Resources\RelationManagers\RelationManager;
+use Filament\Schemas\Schema;
 use Filament\Tables;
 use Filament\Tables\Table;
 
@@ -17,10 +17,10 @@ class PlayersRelationManager extends RelationManager
 
     protected static ?string $modelLabel = 'Giocatore';
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Forms\Components\TextInput::make('surname')
                     ->label('Cognome')
                     ->required()

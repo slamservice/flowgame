@@ -4,8 +4,8 @@ namespace App\Filament\Resources\GameResource\RelationManagers;
 
 use App\Models\Player;
 use Filament\Forms;
-use Filament\Forms\Form;
 use Filament\Resources\RelationManagers\RelationManager;
+use Filament\Schemas\Schema;
 use Filament\Tables;
 use Filament\Tables\Table;
 
@@ -17,10 +17,10 @@ class GamePlayersRelationManager extends RelationManager
 
     protected static ?string $modelLabel = 'Giocatore';
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Forms\Components\Select::make('player_id')
                     ->label('Giocatore')
                     ->options(function () {
@@ -67,7 +67,7 @@ class GamePlayersRelationManager extends RelationManager
                     ->boolean(),
                 Tables\Columns\TextColumn::make('points')
                     ->label('Punti')
-                    ->getStateUsing(fn ($record) => $record->points),
+                    ->state(fn ($record) => $record->points),
                 Tables\Columns\TextColumn::make('fouls')
                     ->label('Falli')
                     ->badge()

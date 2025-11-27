@@ -5,12 +5,9 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\GameResource\Pages;
 use App\Filament\Resources\GameResource\RelationManagers;
 use App\Models\Game;
-use App\Models\Team;
-use App\Models\Opponent;
-use App\Models\Referee;
 use Filament\Forms;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
 use Filament\Tables;
 use Filament\Tables\Table;
 
@@ -18,7 +15,7 @@ class GameResource extends Resource
 {
     protected static ?string $model = Game::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-trophy';
+    protected static \BackedEnum|string|null $navigationIcon = 'heroicon-o-trophy';
 
     protected static ?string $navigationLabel = 'Partite';
 
@@ -28,10 +25,10 @@ class GameResource extends Resource
 
     protected static ?int $navigationSort = 5;
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Forms\Components\Wizard::make([
                     Forms\Components\Wizard\Step::make('Squadra')
                         ->schema([
@@ -131,10 +128,10 @@ class GameResource extends Resource
                     ->sortable(),
                 Tables\Columns\TextColumn::make('opponent_display_name')
                     ->label('Avversario')
-                    ->getStateUsing(fn (Game $record) => $record->opponent_display_name),
+                    ->state(fn (Game $record) => $record->opponent_display_name),
                 Tables\Columns\TextColumn::make('score')
                     ->label('Risultato')
-                    ->getStateUsing(fn (Game $record) => "{$record->score_us} - {$record->score_them}")
+                    ->state(fn (Game $record) => "{$record->score_us} - {$record->score_them}")
                     ->badge()
                     ->color(fn (Game $record) => match(true) {
                         $record->score_us > $record->score_them => 'success',
